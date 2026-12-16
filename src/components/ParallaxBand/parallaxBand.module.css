@@ -1,0 +1,81 @@
+.faixa {
+  --p: 0;
+  position: relative;
+  height: clamp(320px, 70vh, 640px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.fundo {
+  position: absolute;
+  inset: -25% 0;
+  z-index: -3;
+  transform: translate3d(0, calc(var(--p) * -18%), 0) scale(1.1);
+  will-change: transform;
+}
+
+.fundoImagem {
+  object-fit: cover;
+}
+
+.reticula {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 1px, transparent 1.6px) 0 0 / 5px 5px,
+    linear-gradient(to bottom, var(--ink) 0%, rgba(11, 13, 18, 0.15) 22%, rgba(11, 13, 18, 0.15) 70%, var(--ink) 100%);
+}
+
+/* Palavra em contorno que desliza no sentido contrário ao navio. */
+.palavra {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(3.5rem, 15vw, 11rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+  transform: translate3d(calc(-50% + var(--p) * -12vw), -50%, 0);
+  will-change: transform;
+}
+
+.navio {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: clamp(90px, 14vw, 160px);
+  transform: translate3d(calc(-50% + var(--p) * 38vw), calc(var(--p) * -14px), 0) rotate(calc(var(--p) * -6deg));
+  will-change: transform;
+}
+
+.navio img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.6));
+  animation: balanco 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+.ondas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(to top, var(--ink), transparent);
+}
+
+@keyframes balanco {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-6px);
+  }
+}

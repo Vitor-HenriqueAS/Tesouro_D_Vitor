@@ -1,55 +1,49 @@
-import React, { useState } from "react";
+import { forwardRef } from "react";
 import Image from "next/image";
+import { imagens, Tema } from "@/lib/onepiece";
 import styles from "./imagem.module.css";
 
-interface ImagensProps {
-  qualImagens: boolean;
+interface PersonImgProps {
+  tema: Tema;
   personagem: string;
-  ClicouNoPersonagem: (personagem: string) => void;
+  nome: string;
+  selecionado: boolean;
+  tabId: string;
+  panelId: string;
+  onSelecionar: () => void;
 }
 
-export default function PersonImg({
-  qualImagens,
-  personagem,
-  ClicouNoPersonagem,
-}: ImagensProps) {
-  const [imageActive, setImageActive] = useState(false);
-  const id = qualImagens ? 0 : 1;
-
-  const handleClick = () => {
-    // Selecionar todos os elementos com a classe .imagem_active
-    const imgActPersons = document.querySelectorAll(`.${styles.imagem_active}`);
-    
-    // Remover a classe .imagem_active de todos os elementos
-    imgActPersons.forEach((elemento) => {
-      elemento.classList.remove(styles.imagem_active);
-    });
-
-    // Adicionar a classe .imagem_active ao elemento atual
-    const elementoAtual = document.querySelector(`#personagem-${personagem}`);
-    if (elementoAtual) {
-      elementoAtual.classList.add(styles.imagem_active);
-    }
-
-    ClicouNoPersonagem(personagem);
-    setImageActive(true);
-  };
-
+/** Miniatura de personagem como aba: clicável, focável e navegável pelas setas. */
+const PersonImg = forwardRef<HTMLButtonElement, PersonImgProps>(function PersonImg(
+  { tema, personagem, nome, selecionado, tabId, panelId, onSelecionar },
+  ref
+) {
   return (
-    <>
-      <Image
-        key={id}
-        src={`/personagens/${qualImagens ? 'anime' : 'serie'}/${personagem}.jpg`}
-        alt={personagem}
-        title={personagem}
-        width={80}
-        height={150}
-        className={`${styles.imagem} 
-        ${imageActive ? styles.imagem_active : ''}`}
-        loading="lazy"
-        onClick={handleClick}
-        id={`personagem-${personagem}`} // Adicionar um ID único baseado em personagem
-      />
-    </>
+    <button
+      ref={ref}
+      type="button"
+      role="tab"
+      id={tabId}
+      aria-selected={selecionado}
+      aria-controls={panelId}
+      tabIndex={selecionado ? 0 : -1}
+      className={styles.aba}
+      onClick={onSelecionar}
+    >
+      <span className={styles.moldura}>
+        <Image
+          key={tema}
+          src={imagens.thumb(tema, personagem)}
+          alt=""
+          width={80}
+          height={150}
+          sizes="80px"
+          className={styles.imagem}
+        />
+      </span>
+      <span className={styles.nome}>{nome}</span>
+    </button>
   );
-}
+});
+
+export default PersonImg;

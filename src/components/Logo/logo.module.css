@@ -1,27 +1,32 @@
-.logo__one_piece {
-  opacity: 0;
-  transform: translateY(-200%);
-  animation: pulo 3s ease forwards;
-  animation-delay: 0.5s;
+.hero {
+  width: min(440px, 80vw);
+  height: auto;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+  animation: pulo 1.6s var(--ease-out) both;
 }
 
+.header {
+  width: auto;
+  height: 32px;
+}
+
+/* O pulo original do logo, mais curto e sem atraso para não segurar o LCP. */
 @keyframes pulo {
   0% {
     opacity: 0.5;
-    transform: translateY(-200%);
+    transform: translateY(-120%);
   }
-  10%,
   30%,
   60%,
-  90%,
+  85%,
   100% {
     opacity: 1;
-    transform: translateY(0%);
+    transform: translateY(0);
   }
-  20% {
-    transform: translateY(-20px);
+  45% {
+    transform: translateY(-18px);
   }
-  40% {
-    transform: translateY(-10px);
+  72% {
+    transform: translateY(-7px);
   }
 }
