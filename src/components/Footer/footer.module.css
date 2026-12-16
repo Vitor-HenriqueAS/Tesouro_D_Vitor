@@ -1,0 +1,24 @@
+.rodape {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--ink);
+}
+
+.rodape a {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.rodape a:hover {
+  color: #fff;
+  border-color: var(--gold);
+}

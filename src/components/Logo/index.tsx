@@ -1,39 +1,33 @@
-"use client";
-
-import React, { useRef } from "react";
 import Image from "next/image";
+import { imagens, Tema, TEMA_LABEL } from "@/lib/onepiece";
 import styles from "./logo.module.css";
 
 interface LogoProps {
-  qualLogo: boolean;
+  tema: Tema;
+  variante?: "hero" | "header";
 }
 
-export default function Logo({ qualLogo }: LogoProps) {
-  const logoOnePieceRef = useRef([
-    {
-      src: "/one-piece-logo-anime.png",
-      alt: "logo anime | One Piece",
-    },
-    {
-      src: "/one-piece-logo-serie.png",
-      alt: "logo serie | One Piece",
-    },
-  ]);
+// Proporções reais dos arquivos, para a imagem não esticar.
+const DIMENSOES: Record<Tema, { width: number; height: number }> = {
+  anime: { width: 352, height: 124 },
+  serie: { width: 440, height: 122 },
+};
 
-  const id = qualLogo ? 0 : 1;
-  const { src, alt } = logoOnePieceRef.current[id];
+export default function Logo({ tema, variante = "hero" }: LogoProps) {
+  const { width, height } = DIMENSOES[tema];
+  const hero = variante === "hero";
 
   return (
-    <>
-      <Image
-        key={id}
-        src={src}
-        alt={alt}
-        height={130}
-        width={450}
-        className={styles.logo__one_piece}
-        priority
-      />
-    </>
+    <Image
+      // A chave nova remonta a imagem e repete o pulo do logo ao trocar de tema.
+      key={tema}
+      src={imagens.logo(tema)}
+      alt={`One Piece, logo do ${TEMA_LABEL[tema].toLowerCase()}`}
+      width={width}
+      height={height}
+      sizes={hero ? "(max-width: 600px) 80vw, 440px" : "120px"}
+      className={hero ? styles.hero : styles.header}
+      priority={hero}
+    />
   );
 }

@@ -1,96 +1,55 @@
 "use client";
 
-import { useState } from "react";
-import Logo from "@/components/Logo";
+import { useCallback, useState } from "react";
+import { flushSync } from "react-dom";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
 import Section from "@/components/Section";
-import styles from "./styles/page.module.css";
+import ParallaxBand from "@/components/ParallaxBand";
+import Footer from "@/components/Footer";
+import { ADVERSARIOS, COMPANHEIROS, Tema } from "@/lib/onepiece";
+
+type DocumentoComTransicao = Document & {
+  startViewTransition?: (atualizar: () => void) => unknown;
+};
 
 export default function Home() {
-  const [state, setState] = useState({
-    selecionarTema: true,
-    selecionarTexto1: "east-blue",
-    selecionarTexto2: "alvida",
-    companheiroIndex: 0,
-    adversarioIndex: 0,
-  });
+  const [tema, setTema] = useState<Tema>("anime");
 
-  const { selecionarTema, selecionarTexto1, selecionarTexto2, companheiroIndex, adversarioIndex } = state;
+  // Troca de tema com transição suave quando o navegador suporta View Transitions.
+  const trocarTema = useCallback(
+    (novo: Tema) => {
+      if (novo === tema) return;
 
-  const companheiros = ["east-blue", "goldroger", "luffy", "koby", "zoro", "shanks", "nami", "usopp", "sanji"];
-  const adversarios = ["alvida", "morgan", "buggy", "garp", "kuro", "mihawk", "arlong"];
+      const doc = document as DocumentoComTransicao;
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const toggleTema = () => {
-    setState({ ...state, selecionarTema: !selecionarTema });
-  };
+      if (!doc.startViewTransition || reduzir) {
+        setTema(novo);
+        return;
+      }
 
-  const alteraTexto = (personagem: string, isCompanheiro: boolean) => {
-    setState({ ...state, [isCompanheiro ? "selecionarTexto1" : "selecionarTexto2"]: personagem });
-  };
-
-  const alteraPersonagem = (isCompanheiro: boolean, proximo: boolean) => {
-    const index = isCompanheiro ? companheiroIndex : adversarioIndex;
-    const length = isCompanheiro ? companheiros.length : adversarios.length;
-  
-    if (proximo && index < length - 1) {
-      setState({ 
-        ...state, 
-        [isCompanheiro ? "companheiroIndex" : "adversarioIndex"]: index + 1,
-        [isCompanheiro ? "selecionarTexto1" : "selecionarTexto2"]: isCompanheiro ? companheiros[index + 1] : adversarios[index + 1]
-      });
-    } else if (!proximo && index > 0) {
-      setState({ 
-        ...state, 
-        [isCompanheiro ? "companheiroIndex" : "adversarioIndex"]: index - 1,
-        [isCompanheiro ? "selecionarTexto1" : "selecionarTexto2"]: isCompanheiro ? companheiros[index - 1] : adversarios[index - 1]
-      });
-    }
-  };
+      doc.startViewTransition(() => flushSync(() => setTema(novo)));
+    },
+    [tema]
+  );
 
   return (
     <>
-      <main>
-        <section className={`${styles.module} ${styles.parallax} ${styles.parallax_1}`}>
-          <div className={styles.cabecalho}>
-            <Logo qualLogo={selecionarTema} />
-            <h1 className={styles.title}>Uma aventura sem limites</h1>
-          </div>
-          <div className={styles.buttons}>
-            <button type="button" onClick={toggleTema}>
-              {selecionarTema ? "IR PARA A SÉRIE" : "IR PARA O ANIME"}
-            </button>
-          </div>
-        </section>
+      <div className="scroll-progress" aria-hidden="true" />
+      <Header tema={tema} onTrocarTema={trocarTema} />
 
-        <section className={`${styles.module} ${styles.content}`}>
-          <Section
-            qualTema={selecionarTema}
-            qualTexto={selecionarTexto1}
-            personagens={companheiros}
-            alteraTexto={(personagem: string) => alteraTexto(personagem, true)}
-            alteraPersonagem={(botao: boolean) => alteraPersonagem(true, botao)}
-          />
-        </section>
+      <main id="conteudo">
+        <Hero tema={tema} onTrocarTema={trocarTema} />
 
-        <section className={`${styles.module} ${styles.parallax} ${styles.parallax_2}`}>
-          <h1></h1>
-        </section>
+        <Section id="companheiros" titulo="Companheiros" tema={tema} personagens={COMPANHEIROS} />
 
-        <section className={`${styles.module} ${styles.content}`}>
-        <Section
-          qualTema={selecionarTema}
-          qualTexto={selecionarTexto2}
-          personagens={adversarios}
-          alteraTexto={(personagem: string) => alteraTexto(personagem, false)}
-          alteraPersonagem={(botao: boolean) => alteraPersonagem(false, botao)}
-        />
-        </section>
+        <ParallaxBand imagem="/backgrounds/3.jpg" palavra="Adversários" />
 
-        <footer>
-          <a href="https://portifolio-vitor-henriqueas.vercel.app/" target='_blank'>
-          &copy; 2023 | Vitor-Henriqueas
-          </a>
-      </footer>
+        <Section id="adversarios" titulo="Adversários" tema={tema} personagens={ADVERSARIOS} />
       </main>
+
+      <Footer />
     </>
   );
 }

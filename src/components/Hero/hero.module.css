@@ -1,0 +1,155 @@
+.hero {
+  --p: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 2rem) 1.25rem 7rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  text-align: center;
+}
+
+/* Camada mais lenta: o fundo desce enquanto a página sobe. */
+.fundo {
+  position: absolute;
+  inset: -12% 0;
+  z-index: -3;
+  transform: translate3d(0, calc(var(--p) * 22%), 0) scale(calc(1.08 + var(--p) * 0.06));
+  will-change: transform;
+}
+
+.fundoImagem {
+  object-fit: cover;
+  animation: zoomEntrada 2.4s var(--ease-out) both;
+}
+
+/* Retícula de mangá: une a cena ao resto do site e disfarça o fundo ampliado. */
+.reticula {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 1px, transparent 1.6px) 0 0 / 5px 5px,
+    radial-gradient(120% 90% at 50% 35%, rgba(11, 13, 18, 0) 30%, rgba(11, 13, 18, 0.55) 70%),
+    linear-gradient(to bottom, rgba(11, 13, 18, 0.25) 0%, rgba(11, 13, 18, 0) 35%, rgba(11, 13, 18, 0.92) 100%);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 3vh, 1.75rem);
+  max-width: 920px;
+  transform: translate3d(0, calc(var(--p) * 38%), 0);
+  opacity: calc(1 - var(--p) * 1.4);
+  will-change: transform, opacity;
+}
+
+/* O logo anda um pouco mais que o texto, criando profundidade. */
+.camadaLogo {
+  transform: translate3d(0, calc(var(--p) * 30%), 0);
+}
+
+.titulo {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.5rem, 8vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000, 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.linha {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.1em;
+}
+
+.linha > span {
+  display: inline-block;
+  animation: subir 0.9s var(--ease-out) both;
+}
+
+.linha:nth-child(2) > span {
+  animation-delay: 0.12s;
+  color: var(--gold);
+}
+
+.descricao {
+  max-width: 34rem;
+  font-size: clamp(1rem, 2.2vw, 1.175rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  animation: aparecer 0.9s var(--ease-out) 0.3s both;
+}
+
+.acoes {
+  animation: aparecer 0.9s var(--ease-out) 0.45s both;
+}
+
+.rolar {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateX(-50%);
+  opacity: calc(0.9 - var(--p) * 3);
+  transition: color 0.2s ease;
+}
+
+.rolar:hover {
+  color: var(--gold);
+}
+
+.rolar svg {
+  animation: quicar 1.8s ease-in-out infinite;
+}
+
+@keyframes zoomEntrada {
+  from {
+    transform: scale(1.12);
+    filter: saturate(0.6) brightness(0.8);
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes quicar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-height: 640px) {
+  .rolar {
+    display: none;
+  }
+}

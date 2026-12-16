@@ -1,0 +1,83 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition:
+    transform 0.45s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.header[data-visible="false"] {
+  transform: translate3d(0, -110%, 0);
+  visibility: hidden;
+  transition:
+    transform 0.35s ease-in,
+    visibility 0s linear 0.35s;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.marca:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  margin-inline: auto;
+}
+
+.nav a {
+  position: relative;
+  padding: 0.5rem 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+}

@@ -1,18 +1,95 @@
-.imagem {
-  object-fit: cover;
-  transition: 0.3s ease-in-out;
+.aba {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem 0;
+  border: 0;
+  background: none;
   cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.moldura {
+  display: block;
+  width: 64px;
+  aspect-ratio: 80 / 150;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-shade);
+  box-shadow: 0 0 0 var(--ink);
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: saturate(30%);
-  border: 1px solid #000;
+  transform: scale(1.02);
+  transition:
+    filter 0.35s ease,
+    transform 0.5s var(--ease-out);
 }
 
-.imagem:hover {
-  transform: translateY(-10%);
-  filter: saturate(100%);
+.nome {
+  max-width: 88px;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
-.imagem_active {
-  transform: translateY(-10%);
+.aba:hover .moldura,
+.aba:focus-visible .moldura {
+  transform: translateY(-6px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.aba:hover .imagem,
+.aba:focus-visible .imagem {
   filter: saturate(100%);
-  filter: brightness(110%);
+  transform: scale(1.08);
+}
+
+.aba:hover .nome,
+.aba:focus-visible .nome,
+.aba[aria-selected="true"] .nome {
+  opacity: 1;
+  transform: none;
+}
+
+.aba[aria-selected="true"] .moldura {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.aba[aria-selected="true"] .imagem {
+  filter: saturate(110%) brightness(108%);
+}
+
+.aba[aria-selected="true"] .nome {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.aba:focus-visible {
+  outline: none;
+}
+
+.aba:focus-visible .moldura {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
